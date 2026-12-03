@@ -2,7 +2,11 @@
     auto_https disable_redirects
 }
 
-https://{$CADDY_HOST}:{$HTTPS_PORT} {
+http://{$CADDY_HOST}:{$HTTP_PORT}, http://{$LAN_IP}:{$HTTP_PORT} {
+	reverse_proxy 127.0.0.1:{$LOCAL_PORT}
+}
+
+https://{$CADDY_HOST}:{$HTTPS_PORT}, https://{$LAN_IP}:{$HTTPS_PORT} {
 	tls internal
 	reverse_proxy 127.0.0.1:{$LOCAL_PORT}
 }
