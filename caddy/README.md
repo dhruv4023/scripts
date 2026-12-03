@@ -9,10 +9,11 @@ cp .env.example .env
 ```
 
 The launcher reads `.env` beside itself, defaults `CADDY_HOST` to the machine
-hostname with a `.local` suffix, `LOCAL_PORT` to `8069`, and `HTTPS_PORT` to
+hostname with a `.local` suffix, and adds `.local` to configured hostnames when
+missing. `LOCAL_PORT` defaults to `8069` and `HTTPS_PORT` to
 `8443`, then starts the
 tracked `Caddyfile`. Open `https://<hostname>:8443` (or the configured HTTPS port).
-Caddy stores its local CA, certificates, and keys under `keys/caddy/` beside
+Caddy stores its local CA, certificates, and keys under `.keys/caddy/` beside
 the launcher. Caddy uses its internal CA to create a locally trusted
 certificate for the configured host. Clients must trust Caddy's local root
 certificate to avoid a browser certificate warning. The web app should be
