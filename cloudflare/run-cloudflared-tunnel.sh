@@ -5,12 +5,31 @@ set -Eeuo pipefail
 # - use TUNNEL_TOKEN when supplied
 # - otherwise start a temporary Cloudflare Quick Tunnel
 #
+# Reads TUNNEL_TOKEN and LOCAL_PORT from .env beside this script, regardless
+# of the caller's working directory.
 # Usage:
 #   ./run-cloudflared-tunnel.sh [LOCAL_PORT]
-#   TUNNEL_TOKEN="..." ./run-cloudflared-tunnel.sh [LOCAL_PORT]
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+ENV_FILE="${SCRIPT_DIR}/.env"
+
+if [[ -f "$ENV_FILE" ]]; then
+    set -a
+    # shellcheck disable=SC1090
+    source "$ENV_FILE"
+    set +a
+fi
+
+echo "========================================================="
+if [[ -n "${TUNNEL_TOKEN:-}" ]]; then
+    echo "Using TUNNEL_TOKEN from .env ${ENV_FILE}."
+else
+    echo "No TUNNEL_TOKEN found in .env ${ENV_FILE}. Will start a temporary Cloudflare Quick Tunnel."
+fi
+echo "========================================================="
 
 DEFAULT_PORT=8069
-LOCAL_PORT="${1:-$DEFAULT_PORT}"
+LOCAL_PORT="${1:-${LOCAL_PORT:-$DEFAULT_PORT}}"
 
 if [[ ! "$LOCAL_PORT" =~ ^[0-9]+$ ]] || (( LOCAL_PORT < 1 || LOCAL_PORT > 65535 )); then
     echo "Error: port must be between 1 and 65535." >&2
