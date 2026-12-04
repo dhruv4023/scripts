@@ -19,6 +19,19 @@ If `cloudflared` is already installed, the script skips installation.
 
 ## Usage
 
+### Interactive mode
+
+Run the script in a terminal and it shows the current `.env` values and asks
+whether to use them:
+
+- **Yes:** starts with the `.env` values, using defaults for anything missing
+  (no token means Quick Tunnel; `LOCAL_PORT` defaults to `8069`).
+- **No:** asks for the mode (named tunnel or Quick Tunnel), then the token
+  (hidden input) or local port, and offers to save them to `.env` (saved with
+  `chmod 600`). Choosing Quick Tunnel never clears a stored token.
+
+Use `--yes` (or run without a terminal) to skip all prompts.
+
 Make the script executable:
 
 ```bash
